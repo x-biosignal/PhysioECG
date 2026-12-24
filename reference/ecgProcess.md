@@ -57,7 +57,7 @@ ecgProcess(
 The (baseline-corrected) PhysioExperiment with an `ecg` entry in
 `metadata()` holding `peaks`, `rr` (with ectopic flags), `rr_corrected`,
 `bsqi` and the detect-assay name, plus a provenance record appended via
-[`withProvenance`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/withProvenance.html).
+[`withProvenance`](https://rdrr.io/pkg/PhysioExperiment/man/withProvenance.html).
 
 ## See also
 

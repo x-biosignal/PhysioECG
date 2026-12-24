@@ -96,5 +96,5 @@ pk <- ecgDetectRpeaks(pe)
 edr <- ecgEDR(pe, pk, method = "area")
 edr$resp_rate
 #>   channel resp_rate_hz resp_rate_bpm
-#> 1       1    0.2047546      12.28527
+#> 1       1    0.1014306      6.085834
 ```

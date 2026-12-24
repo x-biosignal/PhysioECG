@@ -1,5 +1,86 @@
 # Changelog
 
+## PhysioECG 0.5.0
+
+- On coarsely sampled ECGs, RR timing now retains well-supported moves
+  beside uncertain matches and checks the change in waveform similarity
+  before accepting small corrections with dispersed lags.
+
+- On coarsely sampled ECGs, optional RR timing now checks the original
+  waveform and neighbouring intervals before moving a beat. Strong
+  support can justify a move during irregular timing. Rechecks only
+  visit intervals touching a proposed move.
+
+- Optional RR timing now prefers extrema consistent with a stable
+  inter-lead delay near the edge of the search window. Ambiguous moves
+  require confirmation from the target waveform.
+
+- RR timing support now ranks eligible extrema for isolated near misses.
+  It checks for skipped support beats and for contradictory evidence
+  from a strong neighbour outside the pairing window.
+
+- Optional RR timing can recover an isolated beat just outside the
+  pairing window when the measured lag is stable and both surrounding
+  intervals improve. Small changes are checked for overshoot. Both
+  waveform checks reuse the same target template.
+
+- RR timing support now compares adjacent support complexes and checks
+  the target waveform when a move is uncertain. For comparably strong
+  leads it retains the original interval unless agreement clearly
+  improves.
+
+- Optional RR timing now checks the support waveform and both adjacent
+  intervals where corresponding beats are available. Dense assays use
+  indexed samples and bounded batches of candidate windows.
+
+- `ecgRRintervals(..., support_channel = 1L)` can use a synchronized
+  lead to refine interval endpoints at local extrema of the target
+  waveform. The original peak table stays intact. Compare `raw_rr_ms`
+  and `rr_ms` on rows with `adjusted` set. The default output is
+  unchanged.
+
+- With a synchronized support lead,
+  [`ecgDetectRpeaks()`](https://x-biosignal.github.io/PhysioECG/reference/ecgDetectRpeaks.md)
+  now offers `support_mode = "consensus"` for recurring missed beats and
+  isolated detections that disagree with a regular support sequence.
+  Inspect `peaks$assisted` and `attr(peaks, "excluded")` before interval
+  analysis. The default and the original add-only support option are
+  unchanged.
+
+- Beat agreement scoring now searches within the match window, retaining
+  the nearest unused beat and the earlier beat on ties.
+
+- `ecgDetectRpeaks(..., support_channel = 1L)` can recover runs of weak
+  peaks in other synchronized ECG leads. The optional `assisted` column
+  identifies additions for review. Default single-lead processing is
+  unchanged.
+
+- `ecgDetectRpeaks(..., review = TRUE)` optionally flags weak followers
+  and fast runs dominated by low frequencies for offline waveform review
+  with the Pan-Tompkins detector. Both patterns can contain real beats.
+  Detection, RR intervals and the default output columns are unchanged.
+
+- The Pan-Tompkins variant compensates for FIR and integration delay,
+  uses an RMS threshold and estimates the baseline near each complex. It
+  also suppresses weak precursors in isolated, closely spaced pairs.
+  This can recover smaller beats after large complexes and changes the
+  reported positions, RR intervals and HRV values. The other detectors
+  retain their previous alignment windows.
+
+- [`ecgHRVtime()`](https://x-biosignal.github.io/PhysioECG/reference/ecgHRVtime.md)
+  excludes differences of exactly 50 ms from pNN50 even when converting
+  RR intervals from sample counts introduces roundoff.
+
+- [`ecgDetectRpeaks()`](https://x-biosignal.github.io/PhysioECG/reference/ecgDetectRpeaks.md)
+  now assesses polarity for each candidate, allowing opposite-polarity
+  complexes on the same lead. The final peak positions respect the
+  specified refractory interval after alignment to the raw ECG. These
+  changes can affect beat times, RR intervals and detector agreement.
+
+- Local maximum selection marks excluded sample ranges and retains the
+  original height ordering and tie rule. This avoids repeated scans and
+  allocations on long recordings.
+
 ## PhysioECG 0.4.3
 
 ### Documentation
